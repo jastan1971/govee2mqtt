@@ -1,5 +1,4 @@
 #![allow(unused)]
-use anyhow::Context;
 use crate::cache::{cache_get, CacheComputeResult, CacheGetOptions};
 use crate::lan_api::{boolean_int, truthy};
 use crate::opt_env_var;
@@ -7,6 +6,7 @@ use crate::platform_api::{
     from_json, http_response_body, DeviceCapability, DeviceCapabilityKind, DeviceParameters,
     EnumOption,
 };
+use anyhow::Context;
 use reqwest::Method;
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
@@ -256,7 +256,10 @@ impl GoveeUndocumentedApi {
         if status == 454 {
             // 2FA required — request a verification code to be sent to the user's email
             log::warn!("Govee login returned status 454 (2FA verification required)");
-            log::info!("Requesting 2FA verification code to be sent to {}", self.email);
+            log::info!(
+                "Requesting 2FA verification code to be sent to {}",
+                self.email
+            );
 
             let _verify_resp = reqwest::Client::builder()
                 .timeout(Duration::from_secs(30))
